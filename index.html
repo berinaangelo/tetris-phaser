@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tetris</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #002b36; /* Solarized Dark base03 */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      touch-action: manipulation;
+      overscroll-behavior: none;
+    }
+    #game-container {
+      line-height: 0;
+    }
+
+    /* On-screen D-pad — only for touch devices (see media query below).
+       Wired up by src/ui/touchControls.js; shown/hidden per scene. */
+    #touch-controls {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    #touch-controls .touch-row {
+      display: flex;
+      gap: 10px;
+    }
+    #touch-controls button {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      border: 1px solid #586e75; /* Solarized base01 */
+      background: #073642; /* Solarized base02 */
+      color: #eee8d5; /* Solarized base2 */
+      font-size: 22px;
+      font-family: monospace;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    #touch-controls button:active {
+      background: #586e75;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #touch-controls {
+        display: none !important; /* mouse-primary devices never see it */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <div id="touch-controls">
+    <button data-action="rotate" aria-label="Rotate">⟳</button>
+    <div class="touch-row">
+      <button data-action="left" aria-label="Move left">◀</button>
+      <button data-action="down" aria-label="Soft drop">▼</button>
+      <button data-action="right" aria-label="Move right">▶</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
